@@ -4,7 +4,7 @@
   "description": "Minified scratch-l10n for TurboWarp",
   "author": "Sailfish Studio",
   "license": "BSD-3-Clause",
-  "main": "./dist/l10n.js",
+  "main": "./src/index.js",
   "browser": "./src/index.js",
   "bin": {
     "build-i18n-src": "./scripts/build-i18n-src.js",
