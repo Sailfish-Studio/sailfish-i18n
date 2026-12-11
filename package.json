@@ -11,7 +11,7 @@
     "tx-push-src": "./scripts/tx-push-src.js"
   },
   "scripts": {
-    "build": "npm run clean && npm run build:data && webpack --progress --colors --bail",
+    "build": "vite build",
     "build:data": "babel-node scripts/build-data",
     "clean": "rimraf ./dist ./locales && mkdirp dist locales",
     "lint": "npm run lint:js && npm run lint:json",
@@ -77,6 +77,8 @@
     "rimraf": "^2.6.2",
     "webpack": "^4.6.0",
     "webpack-cli": "^3.1.2",
-    "yaml": "^2.3.4"
-  }
+    "yaml": "^2.3.4",
+    "vite": "^8.4.2"
+  },
+  "packageManager": "bun@1.4.5"
 }
