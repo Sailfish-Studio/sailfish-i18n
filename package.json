@@ -57,8 +57,6 @@
     "@babel/preset-env": "^7.9.5",
     "@babel/preset-react": "^7.0.0",
     "async": "3.2.5",
-    "babel-eslint": "^10.0.1",
-    "babel-loader": "8.3.0",
     "eslint": "8.17.0",
     "eslint-config-scratch": "9.0.3",
     "eslint-plugin-import": "2.29.1",
@@ -75,8 +73,6 @@
     "p-limit": "2.3.0",
     "p-queue": "3.2.0",
     "rimraf": "^2.6.2",
-    "webpack": "^4.6.0",
-    "webpack-cli": "^3.1.2",
     "yaml": "^2.3.4",
     "vite": "^8.4.2"
   },
