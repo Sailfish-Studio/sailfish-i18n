@@ -1,4 +1,4 @@
-#!/usr/bin/env babel-node
+#!/usr/bin/env bun
 
 import fs from 'node:fs';
 import pathUtil from 'node:path';
@@ -157,7 +157,7 @@ for (const [id, message] of Object.entries(allMessages)) {
 const push = async () => {
     try {
         console.log('UPLOADING to Transifex...');
-        const PROJECT = 'turbowarp';
+        const PROJECT = 'sailfish';
         const RESOURCE = 'guijson';
         await txPush(PROJECT, RESOURCE, twMessages);
     } catch (error) {

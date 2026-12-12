@@ -1,4 +1,4 @@
-#!/usr/bin/env babel-node
+#!/usr/bin/env bun
 
 import pathUtil from 'node:path';
 import fs from 'node:fs';
@@ -8,7 +8,7 @@ import {batchMap} from '../lib/batch.js';
 
 /* eslint-disable valid-jsdoc */
 
-const PROJECT = 'turbowarp';
+const PROJECT = 'sailfish';
 const CONCURRENCY_LIMIT = 36;
 const SOURCE_LOCALE = 'en';
 
@@ -273,9 +273,9 @@ const pullPackager = async () => {
 };
 
 const pullDesktop = async () => {
-    const desktop = pathUtil.join(__dirname, '../../turbowarp-desktop');
+    const desktop = pathUtil.join(__dirname, '../../sailfish-desktop');
     if (!isDirectorySync(desktop)) {
-        console.log('Skipping desktop; could not find turbowarp-desktop.');
+        console.log('Skipping desktop; could not find sailfish-desktop.');
         return;
     }
 
@@ -287,7 +287,7 @@ const pullDesktop = async () => {
     );
 
     // Website translations
-    const webTranslations = await pullResource('desktopturbowarporg-redesign', 0.7);
+    const webTranslations = await pullResource('desktopsailfishstudioredesign', 0.7);
     const localeNames = generateSmallestLocaleNamesMap(webTranslations);
     const indexHtml = pathUtil.join(desktop, 'docs', 'index.html');
     const oldContent = fs.readFileSync(indexHtml, 'utf-8');

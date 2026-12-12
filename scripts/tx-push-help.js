@@ -1,4 +1,4 @@
-#!/usr/bin/env babel-node
+#!/usr/bin/env bun
 
 /**
  * @fileoverview
@@ -25,7 +25,7 @@ if (!process.env.TX_TOKEN || !process.env.FRESHDESK_TOKEN || args.length > 0) {
 
 import FreshdeskApi from './freshdesk-api.js';
 
-const FD = new FreshdeskApi('https://mitscratch.freshdesk.com', process.env.FRESHDESK_TOKEN);
+const FD = new FreshdeskApi('https://support.sailfish.studio', process.env.FRESHDESK_TOKEN);
 const TX_PROJECT = 'scratch-help';
 
 const categoryNames = {};

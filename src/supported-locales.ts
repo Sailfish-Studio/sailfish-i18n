@@ -1,9 +1,21 @@
 /**
- * Currently supported locales for the Scratch Project
- * @type {Object} Key Value pairs of locale code: Language name written in the language
+ * Currently supported locales for the Sailfish Studio editor.
+ * Key value pairs of locale code: language name written in that language.
  */
+export interface LocaleInfo {
+    name: string;
+}
 
-const locales = {
+export interface CustomLocale {
+    locale: string;
+    parentLocale: string;
+}
+
+export type LocaleDataEntry = {
+    locale: string;
+} & Record<string, unknown>;
+
+const locales: Record<string, LocaleInfo> = {
     'ab': {name: 'Аҧсшәа'},
     'af': {name: 'Afrikaans'},
     'ar': {name: 'العربية'},
@@ -86,7 +98,7 @@ const locales = {
     'zh-tw': {name: '繁體中文'}
 };
 
-const customLocales = {
+const customLocales: Record<string, CustomLocale> = {
     'ab': {
         locale: 'ab',
         parentLocale: 'ru'
@@ -120,7 +132,7 @@ const customLocales = {
     }
 };
 
-const localeMap = {
+const localeMap: Record<string, string> = {
     'aa-dj': 'aa_DJ',
     'es-419': 'es_419',
     // ja-Hira: no map - it's 'ja-Hira' on transifex
@@ -130,15 +142,15 @@ const localeMap = {
 };
 
 // list of RTL locales supported, and a function to check whether a locale is RTL
-const rtlLocales = [
+const rtlLocales: string[] = [
     'ar',
     'ckb',
     'fa',
     'he'
 ];
 
-const isRtl = locale => {
-    return rtlLocales.indexOf(locale) !== -1;
+const isRtl = (locale: string): boolean => {
+    return rtlLocales.includes(locale);
 };
 
 export {locales as default, customLocales, localeMap, isRtl};

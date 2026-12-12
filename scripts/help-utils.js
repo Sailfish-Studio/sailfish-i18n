@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 
 /**
  * @fileoverview
@@ -8,10 +8,10 @@
 const FreshdeskApi = require('./freshdesk-api.js');
 const fs = require('fs');
 const fsPromises = fs.promises;
-const mkdirp = require('mkdirp');
+const fsNode = require('node:fs');
 const {txPull, txResourcesObjects, txAvailableLanguages} = require('../lib/transifex.js');
 
-const FD = new FreshdeskApi('https://mitscratch.freshdesk.com', process.env.FRESHDESK_TOKEN);
+const FD = new FreshdeskApi('https://support.sailfish.studio', process.env.FRESHDESK_TOKEN);
 const TX_PROJECT = 'scratch-help';
 
 const freshdeskLocale = locale => {
@@ -143,7 +143,7 @@ exports.localizeFolder = async (folder, locale) => {
  * @return {Promise}        [description]
  */
 exports.debugFolder = async (folder, locale) => {
-    mkdirp.sync('tmpDebug');
+    fsNode.mkdirSync('tmpDebug', {recursive: true});
     txPull(TX_PROJECT, folder.slug, locale, {mode: 'default'})
         .then(data => {
             fsPromises.writeFile(
